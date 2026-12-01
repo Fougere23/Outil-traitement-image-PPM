@@ -4,5 +4,6 @@
 #include "image.h"
 
 void filtre_negatif(Image *img);
+void filtre_gris(Image *img);
 
 #endif
