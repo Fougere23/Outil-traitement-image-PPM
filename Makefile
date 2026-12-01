@@ -1,3 +1,4 @@
+# Makefile du projet TERANGA
 CC      = gcc
 CFLAGS  = -Wall -Wextra -std=c99 -g
 SRC     = $(wildcard src/*.c)
@@ -16,10 +17,11 @@ src/%.o: src/%.c src/*.h
 	$(CC) $(CFLAGS) -c $< -o $@
 
 # "make valgrind" : vérifie les fuites mémoire
-valgrind: (PROG)valgrind--leak-check=full./(PROG) images/test.pgm sortie.pgm negatif
+valgrind: $(PROG)
+	valgrind --leak-check=full ./$(PROG) images/test.pgm sortie.pgm negatif
 
 # "make clean" : supprime les fichiers générés
 clean:
-	rm -f src/*.o $(PROG) sortie* web/avant.png web/apres.png web/index.html
+	rm -f src/*.o $(PROG) sortie* web/avant.png web/apres.png web/index.html web/ascii.txt
 
 .PHONY: all clean valgrind
